@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ujian SAS</title>
+</head>
+<body>
+	<script>
+
+	let hargabuku = 5000; 
+	let jumlahPembeli = parseFloat(prompt("Masukkan jumlah pembeli:"));
+	let totalpendapatan = 0;
+	let pembelidiskonkecil = 0;
+	let pembelidiskonbesar = 0;
+
+for (let i = 1; i <= jumlahPembeli; i++) {
+	let jumlahBuku = parseInt(prompt(`Masukkan jumlah eksemplar pembeli ke- ${i}:`));
+	let hargaAkhir = 0;
+	console.log(`Pembeli ke- ${i} ${jumlahBuku}`); 
+	if (jumlahBuku <= 100) {
+	   
+		hargaAkhir = jumlahBuku * hargabuku;
+	} 
+	else if (jumlahBuku <= 200) {
+		let seratuspertama = 100 * hargabuku * 0.95;
+		let sisanya = (jumlahBuku - 100) * hargabuku * 0.85;
+		hargaAkhir = seratuspertama + sisanya;
+		pembelidiskonkecil++;
+	} 
+	else {
+		let seratuspertama = 100 * hargabuku * 0.93;
+		let seratuskedua = 100 * hargabuku * 0.83; 
+		let sisanya = (jumlahBuku - 200) * hargabuku * 0.73;
+		hargaAkhir = seratuspertama + seratuskedua + sisanya; {
+		pembelidiskonbesar++;
+		}
+	}
+	
+	totalpendapatan += hargaAkhir; {
+	}
+}
+	let rata_rata_per_pembeli; 
+	if (jumlahPembeli > 0) {
+		rata_rata_per_pembeli = totalpendapatan / jumlahPembeli;
+	} else {
+		rata_rata_per_pembeli = 0;
+	}
+	
+
+console.log("======== Rekapan ========");
+console.log("Total pendapatan    :", totalpendapatan.toLocaleString());
+console.log("Rata-rataperpembeli   :", rata_rata_per_pembeli.toLocaleString());
+console.log("Pembeli diskon kecil:", pembelidiskonkecil, );
+console.log("Pembeli diskon besar:", pembelidiskonbesar, );
+
+	</script>
+
+</body>
+</html>
